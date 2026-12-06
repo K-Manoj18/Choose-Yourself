@@ -73,3 +73,4 @@ npm run test:e2e   # playwright (needs dev server or PLAYWRIGHT_BASE_URL)
 - Calendar endpoint does per-activity queries (fine for MVP scale; add RPC/caching if you exceed hundreds of activities).
 - XP / Progress Garden: milestone celebration only (7/30/100). Full garden is post-MVP per PRD.
 - Password recovery uses Supabase email flow; configure SMTP/redirect URLs in Supabase dashboard.
+"# Choose-Yourself" 
