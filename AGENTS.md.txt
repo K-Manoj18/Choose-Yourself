@@ -1,0 +1,21 @@
+# Choose Yourself — Project Instructions
+
+Before implementing features, read:
+- `docs/PRD.md`
+- `docs/TRD.md`
+
+The PRD defines the product requirements. The TRD defines the technical architecture and implementation rules.
+
+Core principle: Users must be able to create and track any activity they choose, including reading, exercise, movies, gaming, hobbies, and personal tasks. Do not restrict activities to predefined categories.
+
+Development rules:
+1. Inspect existing files before modifying them.
+2. Follow the PRD and TRD.
+3. Implement features in small, testable phases.
+4. Protect user data with server-side authorization and database security policies.
+5. Calculate streaks from completion history and applicable schedules.
+6. Run relevant tests and type checks.
+7. Report changes and test results honestly.
+8. Ask before making major architectural changes.
+
+Start by reading both documents and summarizing the next implementation step. Do not overwrite existing work.

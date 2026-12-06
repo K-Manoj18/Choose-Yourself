@@ -1,0 +1,38 @@
+{
+  "name": "choose-yourself",
+  "version": "0.1.0",
+  "description": "Choose Yourself — Your life. Your choices. Universal activity & streak tracker.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxi typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.3",
+    "nuxt": "^3.21.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^26.6.5",
+    "@vue/test-utils": "^2.5.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.6.3",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^2.2.8"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
