@@ -11,12 +11,12 @@
       <label class="label" for="af-name">Activity name *</label>
       <div class="flex items-center gap-2.5">
         <span
-          class="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-xl transition-colors"
+          class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cyber-line transition-colors"
           :style="{ backgroundColor: autoVisual.badgeBg, color: autoVisual.labelColor }"
           title="Auto-selected icon from title"
           aria-hidden="true"
         >
-          {{ autoVisual.icon }}
+          <ActivityIcon :icon="autoVisual.icon" class="h-5 w-5" />
         </span>
         <input
           id="af-name"
@@ -101,6 +101,7 @@
 </template>
 
 <script setup lang="ts">
+import ActivityIcon from '~/components/cyber/ActivityIcon.vue'
 import { getActivityVisual } from '~/utils/activityVisuals'
 
 const props = withDefaults(

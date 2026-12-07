@@ -26,11 +26,11 @@
 
       <!-- 2. Tonal Square Icon Tile -->
       <div
-        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
         :style="{ backgroundColor: visual.badgeBg, color: visual.labelColor }"
         aria-hidden="true"
       >
-        {{ visual.icon }}
+        <ActivityIcon :icon="visual.icon" class="h-5 w-5" />
       </div>
 
       <!-- 3. Bold Title + Category/Schedule Meta -->
@@ -88,6 +88,7 @@
 
 <script setup lang="ts">
 import ActivityActionsMenu from './ActivityActionsMenu.vue'
+import ActivityIcon from '~/components/cyber/ActivityIcon.vue'
 import StreakFlame from '~/components/cyber/StreakFlame.vue'
 import { formatSchedule } from '~/utils/scheduling'
 import { getActivityVisual } from '~/utils/activityVisuals'

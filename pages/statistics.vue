@@ -43,11 +43,11 @@
               class="flex items-center gap-3 rounded-2xl border border-cyber-line bg-cyber-panel-2/60 px-3.5 py-2.5"
             >
               <span
-                class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-base shadow-sm"
+                class="grid h-9 w-9 shrink-0 place-items-center rounded-full shadow-sm"
                 :style="{ backgroundColor: getActivityVisual(a.name).badgeBg, color: getActivityVisual(a.name).labelColor }"
                 aria-hidden="true"
               >
-                {{ getActivityIcon(a.name, null, a.icon) }}
+                <ActivityIcon :icon="getActivityIcon(a.name, null, a.icon)" class="h-4 w-4" />
               </span>
               <div class="min-w-0 flex-1">
                 <p class="truncate text-sm font-semibold text-cyber-ink">{{ a.name }}</p>
@@ -82,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import ActivityIcon from '~/components/cyber/ActivityIcon.vue'
 import StatTile from '~/components/cyber/StatTile.vue'
 import StreakFlame from '~/components/cyber/StreakFlame.vue'
 import PlayerStatus from '~/components/cyber/PlayerStatus.vue'

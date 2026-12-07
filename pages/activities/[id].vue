@@ -9,11 +9,14 @@
       <section class="cyber-panel cyber-panel--hero p-6">
         <div class="flex items-start gap-4">
           <span
-            class="quest-card__icon !h-14 !w-14 !rounded-2xl !text-2xl text-white shadow-md"
-            :style="{ backgroundColor: getActivityColor(activity.name, activity.category, activity.color) }"
+            class="quest-card__icon !h-14 !w-14 !rounded-2xl border border-cyber-line shadow-sm"
+            :style="{
+              backgroundColor: getActivityVisual(activity.name, activity.category, activity.icon, activity.color).badgeBg,
+              color: getActivityVisual(activity.name, activity.category, activity.icon, activity.color).labelColor
+            }"
             aria-hidden="true"
           >
-            {{ getActivityIcon(activity.name, activity.category, activity.icon) }}
+            <ActivityIcon :icon="getActivityIcon(activity.name, activity.category, activity.icon)" class="h-7 w-7" />
           </span>
           <div class="min-w-0 flex-1">
             <h1 class="font-display text-2xl font-bold text-cyber-ink sm:text-3xl">{{ activity.name }}</h1>
@@ -60,9 +63,10 @@
 </template>
 
 <script setup lang="ts">
+import ActivityIcon from '~/components/cyber/ActivityIcon.vue'
 import StatTile from '~/components/cyber/StatTile.vue'
 import { XP_PER_COMPLETION } from '~/utils/progression'
-import { getActivityColor, getActivityIcon } from '~/utils/activityVisuals'
+import { getActivityIcon, getActivityVisual } from '~/utils/activityVisuals'
 import type { Activity } from '~/utils/types'
 
 definePageMeta({ layout: 'default' })

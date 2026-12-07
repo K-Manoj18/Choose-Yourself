@@ -11,8 +11,8 @@
           :to="`/activities/${item.activity_id}`"
           class="flex items-center gap-3 rounded-xl border border-transparent px-2.5 py-2 transition-colors hover:border-cyber-line hover:bg-cyber-panel-2"
         >
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-cyber-line bg-cyber-panel-2 text-base" aria-hidden="true">
-            {{ item.icon || '✦' }}
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-cyber-line bg-cyber-panel-2 text-cyber-primary" aria-hidden="true">
+            <ActivityIcon :icon="getActivityIcon(item.name, null, item.icon)" class="h-4 w-4" />
           </span>
           <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-medium text-cyber-ink">{{ item.name }}</p>
@@ -29,6 +29,8 @@
 </template>
 
 <script setup lang="ts">
+import ActivityIcon from '~/components/cyber/ActivityIcon.vue'
+import { getActivityIcon } from '~/utils/activityVisuals'
 import { XP_PER_COMPLETION } from '~/utils/progression'
 
 export interface RecentItem {

@@ -33,7 +33,9 @@
     <div v-if="loading" class="cyber-panel p-6 text-sm text-muted" role="status">Loading activities…</div>
 
     <div v-else-if="filtered.length === 0" class="cyber-panel p-8 text-center">
-      <div class="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-cyber-line bg-cyber-panel-2 text-xl text-cyber-primary dark:text-cyber-cyan" aria-hidden="true">✦</div>
+      <div class="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-cyber-line bg-cyber-panel-2 text-cyber-primary dark:text-cyber-cyan" aria-hidden="true">
+        <ActivityIcon icon="sparkles" class="h-6 w-6" />
+      </div>
       <p class="mt-3 font-display text-lg font-bold text-cyber-ink">No activities match</p>
       <p class="mt-1 text-sm text-muted">Try clearing filters, or create a new activity.</p>
       <button type="button" class="cyber-button cyber-button--primary mt-4" @click="activityModal.open()">+ New activity</button>
@@ -51,7 +53,7 @@
             :style="{ backgroundColor: visual(a).badgeBg, color: visual(a).labelColor }"
             aria-hidden="true"
           >
-            {{ visual(a).icon }}
+            <ActivityIcon :icon="visual(a).icon" class="h-5 w-5" />
           </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -104,6 +106,7 @@
 </template>
 
 <script setup lang="ts">
+import ActivityIcon from '~/components/cyber/ActivityIcon.vue'
 import StreakFlame from '~/components/cyber/StreakFlame.vue'
 import { formatSchedule } from '~/utils/scheduling'
 import { getActivityVisual } from '~/utils/activityVisuals'
