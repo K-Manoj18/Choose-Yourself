@@ -43,13 +43,13 @@ export default defineNuxtConfig({
           content:
             'Choose Yourself is a dark cyber-blue personal progression system. Track exercise, reading, movies, games, study, hobbies — anything you choose.'
         },
-        { name: 'theme-color', content: '#050B18' },
+        { name: 'theme-color', content: '#171717' },
         { name: 'color-scheme', content: 'dark light' }
       ],
       script: [
         {
           innerHTML:
-            "(function(){try{var t=localStorage.getItem('cy-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.classList.toggle('light',!d);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();"
+            "(function(){try{var t=localStorage.getItem('cy-theme');var d=t!=='light'&&(t==='dark'||!t||window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.classList.toggle('light',!d);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();"
         }
       ],
       link: [
@@ -58,7 +58,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'
         }
       ]
     }

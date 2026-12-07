@@ -22,7 +22,7 @@
     </div>
 
     <template v-else>
-      <!-- 1. Signature Violet Player Hero + Daily Progress Ring (Desktop top; Mobile shows compact sheet first or stacked cleanly) -->
+      <!-- 1. Obsidian Studio Player Hero + Daily Progress Ring -->
       <section class="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" aria-label="Player overview">
         <PlayerStatus
           v-if="player"
@@ -33,15 +33,15 @@
           :scheduled-today="summary.scheduled"
           :email="user?.email"
         />
-        <div v-else class="hero-violet-card p-6" aria-hidden="true">
+        <div v-else class="hero-studio-card p-6" aria-hidden="true">
           <div class="flex items-center gap-3">
-            <div class="h-14 w-14 rounded-full bg-white/20" />
+            <div class="h-14 w-14 rounded-xl bg-white/10" />
             <div class="flex-1 space-y-2">
-              <div class="h-3 w-24 rounded bg-white/25" />
-              <div class="h-5 w-40 rounded bg-white/25" />
+              <div class="h-3 w-24 rounded bg-white/15" />
+              <div class="h-5 w-40 rounded bg-white/15" />
             </div>
           </div>
-          <div class="mt-5 h-24 rounded-2xl bg-white/15" />
+          <div class="mt-5 h-24 rounded-xl bg-white/10" />
         </div>
 
         <DailySummary :summary="summary" />
@@ -50,12 +50,9 @@
       <!-- Milestone celebration -->
       <MilestoneCelebration v-if="milestoneStreak" :streak="milestoneStreak" @close="milestoneStreak = 0" />
 
-      <!-- 2. Main Crisp White Sheet (Screen 1 & 3 aesthetic) + Sidebar -->
-      <div class="grid gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <!-- 2. Main Schedule Ledger + Right Rail -->
+      <div class="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_360px]">
         <section class="cyber-panel p-5 sm:p-6" aria-label="Daily activities">
-          <!-- Sheet handle pill on mobile -->
-          <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-cyber-line sm:hidden" aria-hidden="true" />
-
           <!-- Date header + Prev/Today/Next controls -->
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -67,14 +64,14 @@
                 <span v-if="loading" class="cyber-chip cyber-chip--muted">Syncing</span>
               </div>
               <p class="mt-0.5 text-xs text-cyber-muted sm:text-sm">
-                {{ summary.completed }} of {{ summary.scheduled }} activities complete · +{{ XP_PER_COMPLETION }} XP each
+                {{ summary.completed }} of {{ summary.scheduled }} completed (+{{ XP_PER_COMPLETION }} XP each)
               </p>
             </div>
 
-            <div class="flex items-center gap-1 rounded-full border border-cyber-line bg-cyber-panel-2 p-1">
+            <div class="flex items-center gap-1 rounded-lg border border-cyber-line bg-cyber-panel-2 p-1">
               <button
                 type="button"
-                class="cyber-button cyber-button--ghost cyber-button--icon !h-8 !w-8 !rounded-full"
+                class="cyber-button cyber-button--ghost cyber-button--icon !h-8 !w-8 !rounded-md"
                 aria-label="Previous day"
                 @click="shift(-1)"
               >
@@ -82,7 +79,7 @@
               </button>
               <button
                 type="button"
-                class="cyber-button cyber-button--ghost cyber-button--sm !rounded-full !px-3"
+                class="cyber-button cyber-button--ghost cyber-button--sm !rounded-md !px-3"
                 :disabled="isToday"
                 @click="reset"
               >
@@ -90,7 +87,7 @@
               </button>
               <button
                 type="button"
-                class="cyber-button cyber-button--ghost cyber-button--icon !h-8 !w-8 !rounded-full"
+                class="cyber-button cyber-button--ghost cyber-button--icon !h-8 !w-8 !rounded-md"
                 aria-label="Next day"
                 :disabled="isFuture"
                 @click="shift(1)"
@@ -100,8 +97,8 @@
             </div>
           </div>
 
-          <!-- Inline Quick-Add Pill Bar (Screen 3 "Add a topic to discuss" + circular (+) button) -->
-          <form class="mt-4 flex items-center gap-2 rounded-full border border-cyber-line bg-cyber-panel-2/80 py-1.5 pl-4 pr-1.5 transition-colors focus-within:border-cyber-primary" @submit.prevent="onQuickAdd">
+          <!-- Inline Quick-Add Input Bar -->
+          <form class="mt-4 flex items-center gap-2 rounded-xl border border-cyber-line bg-cyber-panel-2/70 py-1.5 pl-4 pr-1.5 transition-colors focus-within:border-cyber-primary" @submit.prevent="onQuickAdd">
             <input
               v-model="quickTitle"
               type="text"
@@ -112,14 +109,14 @@
             />
             <button
               type="button"
-              class="hidden rounded-full px-2.5 py-1 text-xs font-medium text-cyber-muted hover:text-cyber-primary sm:inline-flex"
+              class="hidden rounded-lg px-2.5 py-1 text-xs font-medium text-cyber-muted hover:text-cyber-primary sm:inline-flex"
               @click="openCreate"
             >
               Options
             </button>
             <button
               type="submit"
-              class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cyber-primary text-white shadow-md shadow-cyber-primary/30 transition-transform hover:scale-105 active:scale-95 disabled:opacity-60"
+              class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-cyber-primary text-white shadow-sm transition-colors hover:bg-cyber-primary-deep active:scale-95 disabled:opacity-60"
               :disabled="quickBusy"
               aria-label="Add activity"
               :title="quickTitle.trim() ? 'Add daily activity' : 'Open full activity form'"
@@ -206,6 +203,7 @@ import { XP_PER_COMPLETION, type Achievement, type PlayerProgress } from '~/util
 import { addDays, isValidDateString, isoWeekday, todayInTimezone } from '~/utils/dates'
 import type { Activity, CalendarDay, DashboardSummary, RecentCompletion } from '~/utils/types'
 import { MILESTONES } from '~/utils/types'
+import { getActivityVisual } from '~/utils/activityVisuals'
 
 type DashboardItem = Activity & {
   completed?: boolean
@@ -363,10 +361,13 @@ async function onQuickAdd() {
   }
   quickBusy.value = true
   try {
+    const vis = getActivityVisual(name)
     await create({
       name,
       schedule_type: 'daily',
       start_date: selected.value,
+      icon: vis.icon,
+      color: vis.color,
       target_type: 'none'
     })
     quickTitle.value = ''

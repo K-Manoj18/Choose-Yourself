@@ -1,8 +1,7 @@
 <template>
   <div class="space-y-5">
     <div>
-      <p class="cyber-eyebrow">History</p>
-      <h1 class="mt-1 font-display text-3xl font-bold text-cyber-ink">Calendar</h1>
+      <h1 class="font-display text-3xl font-bold text-cyber-ink">Calendar</h1>
       <p class="mt-1 text-sm text-muted">
         Select any date to inspect or jump directly to that day's activities.
       </p>
@@ -19,7 +18,7 @@
       </div>
       <div class="flex flex-wrap gap-2">
         <button type="button" class="cyber-button cyber-button--secondary" @click="load">Load range</button>
-        <button type="button" class="cyber-button cyber-button--primary" @click="openSelected">Open {{ selected }} →</button>
+        <button type="button" class="cyber-button cyber-button--primary" @click="openSelected">Open {{ selected }}</button>
       </div>
     </div>
 

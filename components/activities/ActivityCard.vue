@@ -1,56 +1,64 @@
 <template>
   <article
-    class="quest-card animate-rise group"
+    class="quest-card group"
     :class="{ 'quest-card--done': activity.completed, 'quest-card--missed': activity.is_missed }"
-    :style="{
-      '--pastel-bg': visual.pastelBg,
-      '--pastel-bg-dark': visual.pastelBgDark,
-      '--pastel-border-dark': visual.pastelBorderDark
-    }"
     :aria-label="activity.name"
   >
-    <div class="flex items-center gap-3.5">
-      <!-- 1. Left Circular Pastel Icon Badge -->
+    <div class="flex items-center gap-3">
+      <!-- 1. Left Crisp Rounded-Square Checkbox -->
+      <button
+        type="button"
+        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors active:scale-90"
+        :class="
+          activity.completed
+            ? 'border-cyber-success bg-cyber-success text-white'
+            : 'border-cyber-line-strong/50 bg-cyber-bg text-transparent hover:border-cyber-primary'
+        "
+        :disabled="busy"
+        :aria-label="activity.completed ? `Undo ${activity.name}` : `Complete ${activity.name}`"
+        @click="onToggle"
+      >
+        <span v-if="busy" class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+        <svg v-else width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2.5 7.2L5.5 10.2L11.5 3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <!-- 2. Tonal Square Icon Tile -->
       <div
-        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg shadow-sm transition-transform group-hover:scale-105"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg"
         :style="{ backgroundColor: visual.badgeBg, color: visual.labelColor }"
         aria-hidden="true"
       >
         {{ visual.icon }}
       </div>
 
-      <!-- 2. Colored Category Label + Bold Activity Title + Subtitle -->
+      <!-- 3. Bold Title + Category/Schedule Meta -->
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2">
-          <span
-            class="truncate text-[0.72rem] font-semibold"
-            :style="{ color: visual.labelColor }"
+          <h3
+            class="truncate font-display text-sm font-bold text-cyber-ink sm:text-base"
+            :class="{ 'line-through opacity-55': activity.completed }"
           >
-            {{ activity.category || scheduleLabel }}
-          </span>
-          <span v-if="activity.is_missed" class="cyber-chip cyber-chip--danger !px-1.5 !py-0 !text-[0.6rem]">Missed</span>
+            {{ activity.name }}
+          </h3>
+          <span v-if="activity.is_missed" class="cyber-chip cyber-chip--danger !px-1.5 !py-0 !text-[0.65rem]">Missed</span>
         </div>
 
-        <h3
-          class="truncate font-display text-sm font-bold text-cyber-ink transition-all sm:text-base"
-          :class="{ 'line-through opacity-55': activity.completed }"
-        >
-          {{ activity.name }}
-        </h3>
-
         <p class="mt-0.5 truncate text-xs text-cyber-muted">
-          {{ activity.description || targetLabel || scheduleLabel }}
+          <span v-if="activity.category" class="font-semibold" :style="{ color: visual.labelColor }">{{ activity.category }} · </span>
+          <span>{{ activity.description || targetLabel || scheduleLabel }}</span>
         </p>
       </div>
 
-      <!-- 3. Right-side Streak Fire Pill + Target Pill + Circular Check Button + Actions Menu -->
+      <!-- 4. Streak Fire Pill + Target Pill + Actions Menu -->
       <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <span
-          class="inline-flex items-center rounded-full border px-2 py-0.5 transition-colors"
+          class="inline-flex items-center rounded-md border px-2 py-0.5 transition-colors"
           :class="
             streakCount > 0
-              ? 'border-amber-500/30 bg-amber-500/15'
-              : 'border-cyber-line bg-white/70 dark:bg-black/20'
+              ? 'border-cyber-primary/35 bg-cyber-primary/15'
+              : 'border-cyber-line bg-cyber-panel-2'
           "
           :title="`${streakCount} day streak`"
         >
@@ -59,28 +67,10 @@
 
         <span
           v-if="targetLabel"
-          class="hidden rounded-full bg-white/80 px-2.5 py-0.5 font-mono-ui text-[0.68rem] font-medium text-cyber-muted dark:bg-black/25 sm:inline-block"
+          class="hidden rounded-md border border-cyber-line bg-cyber-panel-2 px-2 py-0.5 font-mono-ui text-xs text-cyber-muted sm:inline-block"
         >
           {{ targetLabel }}
         </span>
-
-        <button
-          type="button"
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all active:scale-90"
-          :class="
-            activity.completed
-              ? 'bg-[#60A5FA] text-white shadow-sm shadow-[#60A5FA]/40'
-              : 'border-2 border-cyber-line-strong/45 bg-white/80 text-transparent hover:border-cyber-primary dark:bg-cyber-panel-2'
-          "
-          :disabled="busy"
-          :aria-label="activity.completed ? `Undo ${activity.name}` : `Complete ${activity.name}`"
-          @click="onToggle"
-        >
-          <span v-if="busy" class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
-          <svg v-else width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M2.5 7.2L5.5 10.2L11.5 3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
 
         <ActivityActionsMenu
           :activity="activity"

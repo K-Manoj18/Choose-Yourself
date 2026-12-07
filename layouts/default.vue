@@ -10,7 +10,7 @@
     <button
       v-if="user"
       type="button"
-      class="fixed bottom-7 right-7 z-40 hidden lg:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#6246EA] to-[#866DFF] px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-[#6246EA]/35 transition-all hover:scale-105 hover:brightness-105 active:scale-95"
+      class="fixed bottom-7 right-7 z-40 hidden lg:inline-flex items-center gap-2 rounded-xl bg-cyber-primary px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyber-primary/30 transition-colors hover:bg-cyber-primary-deep active:scale-95"
       aria-label="Add new activity"
       @click="modal.open()"
     >
@@ -21,9 +21,9 @@
     </button>
 
     <footer class="mx-auto w-full max-w-7xl px-4 pb-28 text-center sm:px-6 lg:pb-8 lg:px-8">
-      <div class="mx-auto mb-4 h-px w-40 holographic-line" />
-      <p class="font-mono-ui text-[0.68rem] uppercase tracking-[0.14em] text-dim">
-        Choose Yourself · Your life, your choices
+      <div class="mx-auto mb-4 h-px w-32 bg-cyber-line" />
+      <p class="text-xs text-dim">
+        Choose Yourself
       </p>
     </footer>
 

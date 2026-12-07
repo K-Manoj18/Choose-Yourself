@@ -1,6 +1,6 @@
 <template>
-  <section class="hero-violet-card p-5 sm:p-6" aria-label="Player status">
-    <!-- Top row: Avatar + Greeting + White XP Pill (Screen 1 style) -->
+  <section class="hero-studio-card p-5 sm:p-6" aria-label="Player status">
+    <!-- Top row: Avatar + Greeting + Crisp XP Readout -->
     <div class="flex items-center justify-between gap-3">
       <div class="flex min-w-0 items-center gap-3.5">
         <div class="player-avatar" aria-hidden="true">
@@ -8,70 +8,55 @@
           <span class="player-avatar__level">{{ player.level }}</span>
         </div>
         <div class="min-w-0">
-          <p class="text-xs font-medium text-white/80">Hello,</p>
+          <p class="text-xs font-medium text-[#A3A3A3]">Welcome back</p>
           <p class="truncate font-display text-xl font-bold text-white sm:text-2xl">{{ displayName }}</p>
         </div>
       </div>
 
-      <div class="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#1a1833] shadow-md sm:text-sm">
-        {{ player.xp.toLocaleString() }} <span class="font-medium text-[#676484]">XP</span>
+      <div class="shrink-0 rounded-lg border border-white/15 bg-[#262626] px-3 py-1.5 font-mono-ui text-xs font-semibold text-white sm:text-sm">
+        {{ player.xp.toLocaleString() }} <span class="text-[#FF6B35]">XP</span>
       </div>
     </div>
 
-    <!-- Pill tags row (matching Screen 1 translucent pills with colored dots) -->
+    <!-- Compact Metrics Strip -->
     <div class="mt-4 flex flex-wrap items-center gap-2">
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-        <span class="h-2 w-2 rounded-full bg-amber-300" aria-hidden="true" />
+      <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#262626] px-2.5 py-1 text-xs font-medium text-white">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#FF6B35]" aria-hidden="true" />
         {{ player.rank }}
       </span>
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-        <span class="h-2 w-2 rounded-full bg-sky-300" aria-hidden="true" />
-        🔥 {{ currentStreak }}d streak
+      <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#FF6B35]/35 bg-[#FF6B35]/15 px-2.5 py-1 font-mono-ui text-xs font-medium text-[#FF6B35]">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 22c4.4 0 8-3.4 8-7.6 0-2.4-1.2-4.4-3.2-6.1-2.3-1.9-4-4.4-4.4-7.3-.2-1.1-1.6-1.5-2.3-.6-2.3 2.7-2.9 5.2-1.6 7.9-1.5-.3-2.5-1.2-3.1-2.6-.5-1.1-2-1.2-2.6-.1A9.4 9.4 0 0 0 4 14.4C4 18.6 7.6 22 12 22Z" />
+        </svg>
+        {{ currentStreak }}d streak
       </span>
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-        <span class="h-2 w-2 rounded-full bg-emerald-300" aria-hidden="true" />
+      <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#262626] px-2.5 py-1 font-mono-ui text-xs font-medium text-[#A3A3A3]">
         Best {{ longestStreak }}d
       </span>
     </div>
 
-    <!-- Nested Focus / Progress Sub-card (Screen 1 "Reminders to Prepare" card) -->
-    <div class="hero-violet-subcard relative mt-4 overflow-hidden p-4 sm:p-5">
-      <div class="relative z-10 flex items-center justify-between gap-4">
+    <!-- Nested Level Progress Module -->
+    <div class="hero-studio-subcard mt-4 p-4">
+      <div class="flex items-center justify-between gap-4">
         <div class="min-w-0 flex-1 space-y-2">
-          <p class="font-display text-base font-bold text-white sm:text-lg">
-            Today's Focus · {{ completedToday }}/{{ scheduledToday }}
-          </p>
-          <p class="text-xs leading-relaxed text-white/80 sm:text-sm">
-            {{ player.xpToNextLevel.toLocaleString() }} XP to Level {{ player.level + 1 }} · {{ player.totalCompletions }} total completions
-          </p>
-          <!-- Clean white progress bar inside violet banner -->
-          <div class="pt-1">
-            <div class="h-2 w-full overflow-hidden rounded-full bg-white/20">
-              <div
-                class="h-full rounded-full bg-white transition-all duration-700"
-                :style="{ width: `${Math.min(100, Math.max(4, player.progressPercent))}%` }"
-              />
-            </div>
-            <div class="mt-1.5 flex items-center justify-between font-mono-ui text-[0.65rem] text-white/75">
-              <span>LVL {{ player.level }}</span>
-              <span>{{ player.xpIntoLevel }} / {{ player.xpForNextLevel }} XP</span>
-            </div>
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-display text-sm font-bold text-white sm:text-base">
+              Level {{ player.level }} progression
+            </p>
+            <span class="font-mono-ui text-xs text-white">
+              {{ completedToday }}/{{ scheduledToday }} today
+            </span>
           </div>
-        </div>
-
-        <!-- Minimal friendly calendar/checklist SVG badge matching Screen 1 illustration -->
-        <div class="hidden shrink-0 sm:block" aria-hidden="true">
-          <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
-            <circle cx="42" cy="42" r="38" fill="white" fill-opacity="0.12" />
-            <rect x="18" y="24" width="48" height="38" rx="9" fill="white" fill-opacity="0.94" />
-            <rect x="18" y="24" width="48" height="12" rx="9" fill="#4B34C3" />
-            <circle cx="30" cy="46" r="3.5" fill="#9B84FF" />
-            <rect x="38" y="44" width="20" height="4" rx="2" fill="#D9D3FA" />
-            <circle cx="30" cy="54" r="3.5" fill="#60A5FA" />
-            <rect x="38" y="52" width="14" height="4" rx="2" fill="#D9D3FA" />
-            <circle cx="62" cy="24" r="8" fill="#4ADE80" />
-            <path d="M58.5 24.2 61 26.7 65.5 21.8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-[#262626]">
+            <div
+              class="h-full rounded-full bg-gradient-to-r from-[#FF6B35] to-[#FF8A5B] transition-all duration-700"
+              :style="{ width: `${Math.min(100, Math.max(4, player.progressPercent))}%` }"
+            />
+          </div>
+          <div class="flex items-center justify-between font-mono-ui text-[0.7rem] text-[#A3A3A3]">
+            <span>{{ player.xpIntoLevel }} / {{ player.xpForNextLevel }} XP</span>
+            <span>{{ player.xpToNextLevel.toLocaleString() }} XP to Lv.{{ player.level + 1 }}</span>
+          </div>
         </div>
       </div>
     </div>

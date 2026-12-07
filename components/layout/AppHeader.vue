@@ -1,11 +1,11 @@
 <template>
   <header class="cyber-header">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
       <NuxtLink to="/" class="flex shrink-0 items-center" aria-label="Choose Yourself home">
         <BrandMark />
       </NuxtLink>
 
-      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+      <nav v-if="user" class="hidden items-center gap-1 lg:flex" aria-label="Primary">
         <NuxtLink
           v-for="l in links"
           :key="l.to"
@@ -21,10 +21,10 @@
         <!-- Theme Toggle -->
         <button
           type="button"
-          class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-cyber-line bg-cyber-panel-2/80 text-cyber-ink transition-all hover:border-cyber-line-strong active:scale-95 sm:h-9 sm:w-9"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyber-line bg-cyber-panel text-cyber-ink transition-colors hover:border-cyber-line-strong active:scale-95 sm:h-9 sm:w-9"
           :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
           :title="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
-          @click="toggleTheme"
+          @click="toggleTheme($event)"
         >
           <svg v-if="isDark" class="h-4 w-4 text-cyber-warning" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -37,7 +37,7 @@
         <template v-if="user">
           <NuxtLink
             to="/settings"
-            class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-cyber-line bg-cyber-panel-2/80 text-cyber-muted transition-colors hover:text-cyber-ink sm:h-9 sm:w-9 lg:hidden"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyber-line bg-cyber-panel text-cyber-muted transition-colors hover:text-cyber-ink sm:h-9 sm:w-9 lg:hidden"
             aria-label="Settings"
             title="Settings"
           >
@@ -47,13 +47,6 @@
             </svg>
           </NuxtLink>
 
-          <NuxtLink
-            v-if="route.path === '/'"
-            to="/dashboard"
-            class="cyber-button cyber-button--primary cyber-button--sm hidden sm:inline-flex"
-          >
-            Dashboard
-          </NuxtLink>
           <button type="button" class="cyber-button cyber-button--ghost cyber-button--sm !px-2.5 sm:!px-3" @click="signOut">Log out</button>
         </template>
         <template v-else>
@@ -69,8 +62,6 @@
 import BrandMark from './BrandMark.vue'
 import { usePreferences } from '~/composables/usePreferences'
 import { useAuth } from '~/composables/useAuth'
-
-const route = useRoute()
 
 const links = [
   { to: '/dashboard', label: 'Dashboard' },

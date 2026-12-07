@@ -16,8 +16,7 @@
             {{ getActivityIcon(activity.name, activity.category, activity.icon) }}
           </span>
           <div class="min-w-0 flex-1">
-            <p class="cyber-eyebrow">Activity record</p>
-            <h1 class="mt-1 font-display text-2xl font-bold text-cyber-ink sm:text-3xl">{{ activity.name }}</h1>
+            <h1 class="font-display text-2xl font-bold text-cyber-ink sm:text-3xl">{{ activity.name }}</h1>
             <p class="quest-card__meta">
               {{ activity.category || 'General' }} · {{ scheduleLabel }}
               <span v-if="activity.target_value"> · {{ activity.target_value }} {{ activity.target_unit || '' }}</span>

@@ -1,8 +1,8 @@
 <template>
   <section class="cyber-panel p-5 sm:p-6" role="status" aria-label="Daily summary">
     <div class="flex items-center justify-between gap-3">
-      <span class="cyber-eyebrow">Daily progress</span>
-      <span class="cyber-chip cyber-chip--cyan">{{ summary.completion_rate }}%</span>
+      <h2 class="font-display text-base font-bold text-cyber-ink">Daily progress</h2>
+      <span class="cyber-chip cyber-chip--cyan tabular-nums">{{ summary.completion_rate }}%</span>
     </div>
 
     <div class="mt-4 flex items-center gap-5">
@@ -13,10 +13,10 @@
         :aria-label="`${summary.completed} of ${summary.scheduled} activities complete, ${summary.completion_rate} percent`"
       >
         <div class="progress-ring__content">
-          <p class="font-display text-lg font-bold leading-none text-cyber-ink">
+          <p class="font-display text-lg font-bold leading-none tabular-nums text-cyber-ink">
             {{ summary.completed }}<span class="text-sm font-medium text-muted">/{{ summary.scheduled }}</span>
           </p>
-          <p class="mt-1 font-mono-ui text-[0.6rem] font-semibold tracking-wider text-dim">DONE</p>
+          <p class="mt-1 text-[0.7rem] font-medium text-dim">Done</p>
         </div>
       </div>
 
@@ -25,16 +25,16 @@
         <p class="mt-1 text-sm leading-snug text-muted">{{ statusLine }}</p>
         <div class="mt-3 grid grid-cols-3 gap-2">
           <div>
-            <p class="font-mono-ui text-sm font-bold text-cyber-success">{{ summary.completed }}</p>
-            <p class="cyber-label !mb-0 !text-[0.65rem]">Done</p>
+            <p class="text-sm font-bold tabular-nums text-cyber-success">{{ summary.completed }}</p>
+            <p class="text-xs font-medium text-muted">Done</p>
           </div>
           <div>
-            <p class="font-mono-ui text-sm font-bold text-cyber-warning">{{ summary.pending }}</p>
-            <p class="cyber-label !mb-0 !text-[0.65rem]">Open</p>
+            <p class="text-sm font-bold tabular-nums text-cyber-warning">{{ summary.pending }}</p>
+            <p class="text-xs font-medium text-muted">Open</p>
           </div>
           <div>
-            <p class="font-mono-ui text-sm font-bold text-cyber-danger">{{ summary.missed }}</p>
-            <p class="cyber-label !mb-0 !text-[0.65rem]">Missed</p>
+            <p class="text-sm font-bold tabular-nums text-cyber-danger">{{ summary.missed }}</p>
+            <p class="text-xs font-medium text-muted">Missed</p>
           </div>
         </div>
       </div>
@@ -46,7 +46,7 @@
         :style="{ width: `${summary.completion_rate}%` }"
       />
     </div>
-    <p class="mt-2 font-mono-ui text-xs text-dim">
+    <p class="mt-2 text-xs tabular-nums text-dim">
       +{{ summary.completed * XP_PER_COMPLETION }} XP earned this day
     </p>
   </section>

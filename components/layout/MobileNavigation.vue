@@ -1,5 +1,5 @@
 <template>
-  <nav class="cyber-mobile-nav lg:hidden" aria-label="Mobile">
+  <nav v-if="user" class="cyber-mobile-nav lg:hidden" aria-label="Mobile">
     <div class="floating-dock">
       <NuxtLink to="/dashboard" class="floating-dock-link" active-class="floating-dock-link--active">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">

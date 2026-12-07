@@ -23,9 +23,11 @@ test.describe('Choose Yourself user journey', () => {
     await expect(page.locator('body')).toContainText(/Supabase|Log in|Today's dashboard/i)
   })
 
-  test('responsive: mobile nav visible on small viewport', async ({ page }) => {
+  test('responsive: app nav hidden before login on small viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
-    await expect(page.getByRole('navigation', { name: /mobile/i })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: /mobile/i })).toHaveCount(0)
+    await expect(page.getByRole('navigation', { name: /primary/i })).toHaveCount(0)
+    await expect(page.getByRole('banner').getByRole('link', { name: /log in/i })).toBeVisible()
   })
 })

@@ -1,8 +1,7 @@
 <template>
   <div class="mx-auto max-w-2xl space-y-5">
     <div>
-      <p class="cyber-eyebrow">Preferences</p>
-      <h1 class="mt-1 font-display text-3xl font-bold text-cyber-ink">Settings</h1>
+      <h1 class="font-display text-3xl font-bold text-cyber-ink">Settings</h1>
       <p class="mt-1 text-sm text-muted">Customize your theme, time zone, and accessibility preferences.</p>
     </div>
 
@@ -22,7 +21,7 @@
                 ? 'border-cyber-primary bg-cyber-primary text-white shadow-sm'
                 : 'border-cyber-line bg-cyber-panel-2 text-cyber-muted hover:border-cyber-line-strong hover:text-cyber-ink'
             "
-            @click="theme = opt.value"
+            @click="setTheme(opt.value, $event)"
           >
             {{ opt.label }}
           </button>
@@ -91,7 +90,6 @@ onMounted(async () => {
   motion.value = reducedMotion.value
 })
 
-watch(theme, (v) => setTheme(v))
 watch(motion, (v) => setReducedMotion(v))
 
 function save() {

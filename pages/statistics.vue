@@ -2,11 +2,10 @@
   <div class="space-y-6">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p class="cyber-eyebrow">Analytics</p>
-        <h1 class="mt-1 font-display text-3xl font-bold text-cyber-ink">Statistics</h1>
+        <h1 class="font-display text-3xl font-bold text-cyber-ink">Statistics</h1>
         <p class="mt-1 text-sm text-muted">Your real progression, streaks, and completion history.</p>
       </div>
-      <span class="cyber-chip cyber-chip--muted">{{ totals.activities }} active</span>
+      <span class="cyber-chip cyber-chip--muted tabular-nums">{{ totals.activities }} active</span>
     </div>
 
     <div v-if="loading" class="cyber-panel p-6 text-sm text-muted" role="status">Loading statistics…</div>
@@ -52,9 +51,14 @@
               </span>
               <div class="min-w-0 flex-1">
                 <p class="truncate text-sm font-semibold text-cyber-ink">{{ a.name }}</p>
-                <div class="mt-1 flex flex-wrap gap-1.5">
-                  <span class="cyber-chip cyber-chip--streak !px-2 !py-0 !text-[0.65rem]">🔥 {{ a.current_streak }}d</span>
-                  <span class="cyber-chip cyber-chip--muted !px-2 !py-0 !text-[0.65rem]">Best {{ a.longest_streak }}d</span>
+                <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                  <span
+                    class="inline-flex items-center rounded-full border px-2 py-0.5"
+                    :class="a.current_streak > 0 ? 'border-cyber-primary/35 bg-cyber-primary/15' : 'border-cyber-line bg-cyber-panel'"
+                  >
+                    <StreakFlame :current="a.current_streak" :longest="a.longest_streak" compact />
+                  </span>
+                  <span class="cyber-chip cyber-chip--muted !px-2 !py-0.5 !text-[0.65rem]">Best {{ a.longest_streak }}d</span>
                 </div>
               </div>
               <div class="text-right">
@@ -79,6 +83,7 @@
 
 <script setup lang="ts">
 import StatTile from '~/components/cyber/StatTile.vue'
+import StreakFlame from '~/components/cyber/StreakFlame.vue'
 import PlayerStatus from '~/components/cyber/PlayerStatus.vue'
 import Achievements from '~/components/cyber/Achievements.vue'
 import CalendarHeatmap from '~/components/tracking/CalendarHeatmap.vue'

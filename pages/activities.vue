@@ -2,8 +2,7 @@
   <div class="space-y-5">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p class="cyber-eyebrow">Library</p>
-        <h1 class="mt-1 font-display text-3xl font-bold text-cyber-ink">My Activities</h1>
+        <h1 class="font-display text-3xl font-bold text-cyber-ink">My Activities</h1>
         <p class="mt-1 text-sm text-muted">Search, filter, edit, or archive any activity.</p>
       </div>
       <button type="button" class="cyber-button cyber-button--primary hidden md:inline-flex" @click="activityModal.open()">
@@ -45,15 +44,10 @@
         v-for="a in filtered"
         :key="a.id"
         class="quest-card p-4"
-        :style="{
-          '--pastel-bg': visual(a).pastelBg,
-          '--pastel-bg-dark': visual(a).pastelBgDark,
-          '--pastel-border-dark': visual(a).pastelBorderDark
-        }"
       >
         <div class="flex items-start gap-3">
           <span
-            class="quest-card__icon shadow-sm"
+            class="quest-card__icon"
             :style="{ backgroundColor: visual(a).badgeBg, color: visual(a).labelColor }"
             aria-hidden="true"
           >
@@ -61,17 +55,17 @@
           </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex min-w-0 flex-wrap items-center gap-2">
-                <p class="truncate font-display text-base font-bold text-cyber-ink">{{ a.name }}</p>
-                <span v-if="a.archived_at" class="cyber-chip cyber-chip--muted">Archived</span>
-                <span v-else class="cyber-chip cyber-chip--success">Active</span>
+              <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                <p class="min-w-0 max-w-full truncate font-display text-base font-bold text-cyber-ink">{{ a.name }}</p>
+                <span v-if="a.archived_at" class="cyber-chip cyber-chip--muted shrink-0">Archived</span>
+                <span v-else class="cyber-chip cyber-chip--success shrink-0">Active</span>
               </div>
               <span
-                class="inline-flex shrink-0 items-center rounded-full border px-2 py-0.5"
+                class="inline-flex shrink-0 items-center rounded-md border px-2 py-0.5"
                 :class="
                   streakFor(a.id) > 0
-                    ? 'border-amber-500/30 bg-amber-500/15'
-                    : 'border-cyber-line bg-white/70 dark:bg-black/20'
+                    ? 'border-cyber-primary/35 bg-cyber-primary/15'
+                    : 'border-cyber-line bg-cyber-panel-2'
                 "
                 :title="`${streakFor(a.id)} day streak`"
               >
@@ -83,12 +77,12 @@
               · {{ scheduleLabel(a) }}
               <span v-if="a.target_value"> · {{ a.target_value }} {{ a.target_unit || '' }}</span>
             </p>
-            <div class="mt-3 flex flex-wrap gap-1.5">
-              <button type="button" class="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-cyber-ink transition-colors hover:bg-white dark:bg-black/25 dark:hover:bg-black/40" @click="openDetail(a)">History</button>
-              <button type="button" class="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-cyber-ink transition-colors hover:bg-white dark:bg-black/25 dark:hover:bg-black/40" @click="activityModal.open(a)">Edit</button>
-              <button v-if="!a.archived_at" type="button" class="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-cyber-muted transition-colors hover:text-cyber-ink dark:bg-black/25" @click="onArchive(a)">Archive</button>
-              <button v-else type="button" class="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-cyber-primary transition-colors dark:bg-black/25 dark:text-cyber-ice" @click="onRestore(a)">Restore</button>
-              <button type="button" class="rounded-full border border-cyber-danger/25 bg-cyber-danger/10 px-3 py-1 text-xs font-medium text-cyber-danger transition-colors hover:bg-cyber-danger/20" @click="toDelete = a">Delete</button>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" class="rounded-lg border border-cyber-line bg-cyber-panel-2 px-3 py-1 text-xs font-medium text-cyber-ink transition-colors hover:border-cyber-line-strong" @click="openDetail(a)">History</button>
+              <button type="button" class="rounded-lg border border-cyber-line bg-cyber-panel-2 px-3 py-1 text-xs font-medium text-cyber-ink transition-colors hover:border-cyber-line-strong" @click="activityModal.open(a)">Edit</button>
+              <button v-if="!a.archived_at" type="button" class="rounded-lg border border-cyber-line bg-cyber-panel-2 px-3 py-1 text-xs font-medium text-cyber-muted transition-colors hover:text-cyber-ink" @click="onArchive(a)">Archive</button>
+              <button v-else type="button" class="rounded-lg border border-cyber-line bg-cyber-panel-2 px-3 py-1 text-xs font-medium text-cyber-primary transition-colors dark:text-cyber-cyan" @click="onRestore(a)">Restore</button>
+              <button type="button" class="rounded-lg border border-cyber-danger/25 bg-cyber-danger/10 px-3 py-1 text-xs font-medium text-cyber-danger transition-colors hover:bg-cyber-danger/20" @click="toDelete = a">Delete</button>
             </div>
           </div>
         </div>
