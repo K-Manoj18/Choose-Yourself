@@ -62,7 +62,7 @@
       <div class="relative z-10 mx-auto mt-12 grid max-w-5xl gap-5 lg:mt-14 lg:grid-cols-3 lg:items-end lg:gap-4">
         <!-- Left Card: Weekly Progress Bar Chart -->
         <div
-          class="rounded-2xl border border-[#FF6B35]/40 bg-[#202020]/95 p-5 shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-[#FF6B35]/80 lg:-rotate-3 lg:translate-y-2 lg:hover:translate-y-0 lg:hover:rotate-0 lg:hover:scale-[1.02]"
+          class="rounded-2xl border border-[#363636] bg-[#202020]/95 p-5 shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-[#525252] lg:-rotate-3 lg:translate-y-2 lg:hover:translate-y-0 lg:hover:rotate-0 lg:hover:scale-[1.02]"
           aria-label="Weekly progress chart preview"
         >
           <div class="flex items-center justify-between gap-2">
@@ -103,7 +103,7 @@
 
         <!-- Center Card: Interactive Today's Activities -->
         <div
-          class="relative z-10 rounded-2xl border border-[#FF6B35]/40 bg-[#202020] p-5 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#FF6B35]/80 lg:-translate-y-3 lg:hover:-translate-y-5"
+          class="relative z-10 rounded-2xl border border-[#363636] bg-[#202020] p-5 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#525252] lg:-translate-y-3 lg:hover:-translate-y-5"
           aria-label="Interactive daily activities preview"
         >
           <div class="flex items-center justify-between gap-2">
@@ -166,7 +166,7 @@
 
         <!-- Right Card: Streak Timeline -->
         <div
-          class="rounded-2xl border border-[#FF6B35]/40 bg-[#202020]/95 p-5 shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-[#FF6B35]/80 lg:rotate-3 lg:translate-y-2 lg:hover:translate-y-0 lg:hover:rotate-0 lg:hover:scale-[1.02]"
+          class="rounded-2xl border border-[#363636] bg-[#202020]/95 p-5 shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-[#525252] lg:rotate-3 lg:translate-y-2 lg:hover:translate-y-0 lg:hover:rotate-0 lg:hover:scale-[1.02]"
           aria-label="Streak timeline preview"
         >
           <div class="flex items-center justify-between gap-2">
