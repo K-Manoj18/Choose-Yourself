@@ -136,15 +136,19 @@ onMounted(async () => {
   await init()
   if (!user.value) return navigateTo('/login')
   try {
-    const s = (await load(timezone.value)) as unknown as StatisticsResponse
+    const from = addDays(today.value, -83)
+    const [statsRes, calRes] = await Promise.all([
+      load(timezone.value),
+      loadCal(from, today.value)
+    ])
+    const s = statsRes as unknown as StatisticsResponse
     totals.value = s.totals
     list.value = s.activities || []
     player.value = s.player
     achievements.value = s.achievements || []
     recent.value = s.recent || []
 
-    const from = addDays(today.value, -83)
-    const c = (await loadCal(from, today.value)) as unknown as { days: CalendarDay[] }
+    const c = calRes as unknown as { days: CalendarDay[] }
     heat.value = (c.days || []).slice(-84)
   } catch (e: unknown) {
     loadError.value = normErr(e)

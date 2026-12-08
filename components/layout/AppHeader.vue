@@ -1,21 +1,17 @@
 <template>
-  <header class="cyber-header">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
-      <NuxtLink to="/" class="flex shrink-0 items-center" aria-label="Choose Yourself home">
+  <header class="cyber-header transition-[padding] duration-200" :class="{ 'lg:pl-64': !!user }">
+    <div
+      class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8"
+      :class="{ 'lg:justify-end': !!user }"
+    >
+      <NuxtLink
+        to="/"
+        class="flex shrink-0 items-center"
+        :class="{ 'lg:hidden': !!user }"
+        aria-label="Choose Yourself home"
+      >
         <BrandMark />
       </NuxtLink>
-
-      <nav v-if="user" class="hidden items-center gap-1 lg:flex" aria-label="Primary">
-        <NuxtLink
-          v-for="l in links"
-          :key="l.to"
-          :to="l.to"
-          class="cyber-nav-link"
-          active-class="cyber-nav-link--active"
-        >
-          {{ l.label }}
-        </NuxtLink>
-      </nav>
 
       <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <!-- Theme Toggle -->
@@ -62,14 +58,6 @@
 import BrandMark from './BrandMark.vue'
 import { usePreferences } from '~/composables/usePreferences'
 import { useAuth } from '~/composables/useAuth'
-
-const links = [
-  { to: '/dashboard', label: 'Dashboard' },
-  { to: '/activities', label: 'Activities' },
-  { to: '/calendar', label: 'Calendar' },
-  { to: '/statistics', label: 'Statistics' },
-  { to: '/settings', label: 'Settings' }
-]
 
 const { isDark, toggleTheme } = usePreferences()
 const { user, signOut, init } = useAuth()

@@ -35,13 +35,13 @@
         />
         <div v-else class="hero-studio-card p-6" aria-hidden="true">
           <div class="flex items-center gap-3">
-            <div class="h-14 w-14 rounded-xl bg-white/10" />
+            <div class="h-14 w-14 rounded-xl bg-cyber-panel-2" />
             <div class="flex-1 space-y-2">
-              <div class="h-3 w-24 rounded bg-white/15" />
-              <div class="h-5 w-40 rounded bg-white/15" />
+              <div class="h-3 w-24 rounded bg-cyber-panel-2" />
+              <div class="h-5 w-40 rounded bg-cyber-panel-2" />
             </div>
           </div>
-          <div class="mt-5 h-24 rounded-xl bg-white/10" />
+          <div class="mt-5 h-24 rounded-xl bg-cyber-panel-2" />
         </div>
 
         <DailySummary :summary="summary" />
@@ -148,8 +148,8 @@
           </div>
 
           <div v-else class="mt-5 rounded-2xl border border-dashed border-cyber-line bg-cyber-panel-2/40 p-8 text-center">
-            <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-cyber-primary/10 text-2xl text-cyber-primary dark:text-cyber-ice" aria-hidden="true">
-              ✦
+            <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-cyber-primary/10 text-cyber-primary dark:text-cyber-ice" aria-hidden="true">
+              <ActivityIcon icon="sparkles" class="h-6 w-6" />
             </div>
             <h3 class="mt-3 font-display text-lg font-bold text-cyber-ink">No activities for this date</h3>
             <p class="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted">
@@ -169,7 +169,7 @@
     </template>
 
     <!-- Completion & Streak animation -->
-    <CompletionAnimation :show="celebrate" :streak="celebrateStreak" :activity-name="celebrateName" />
+    <CompletionAnimation :key="celebrateTrigger" :show="celebrate" :trigger="celebrateTrigger" :streak="celebrateStreak" :activity-name="celebrateName" />
 
     <!-- Delete confirmation -->
     <div v-if="toDelete" class="cyber-modal-backdrop" role="dialog" aria-modal="true" aria-label="Delete activity">
@@ -192,6 +192,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import ActivityCard from '~/components/activities/ActivityCard.vue'
+import ActivityIcon from '~/components/cyber/ActivityIcon.vue'
 import DailySummary from '~/components/tracking/DailySummary.vue'
 import CompletionAnimation from '~/components/gamification/CompletionAnimation.vue'
 import MilestoneCelebration from '~/components/gamification/MilestoneCelebration.vue'
@@ -266,11 +267,13 @@ const weekDays = ref<CalendarDay[]>([])
 const selected = ref(todayInTimezone('UTC'))
 const toDelete = ref<Activity | null>(null)
 const celebrate = ref(false)
+const celebrateTrigger = ref(0)
 const celebrateStreak = ref(0)
 const celebrateName = ref('')
 const milestoneStreak = ref(0)
 const quickTitle = ref('')
 const quickBusy = ref(false)
+const togglingIds = new Set<string>()
 
 let refreshId = 0
 
@@ -389,30 +392,88 @@ function startEdit(a: { id: string } & Record<string, any>) {
 }
 
 async function onToggle(a: { id: string; name?: string; completed?: boolean } & Record<string, any>) {
+  if (togglingIds.has(a.id)) return
+  togglingIds.add(a.id)
+
+  const targetDate = selected.value
+  const wasCompleted = !!a.completed
+  const levelBefore = player.value?.level ?? 1
+  const activityName = a.name || 'Activity'
+
+  // Snapshot state for clean rollback if persistence fails
+  const idx = items.value.findIndex((item) => item.id === a.id)
+  const prevItem = idx >= 0 ? { ...items.value[idx] } : null
+  const prevSummary = { ...summary.value }
+
+  // Optimistic UI update so checkmark, card state, and streak respond immediately
+  if (idx >= 0) {
+    const current = items.value[idx]
+    if (wasCompleted) {
+      const nextStreak = Math.max(0, Number(current.current_streak || 0) - 1)
+      items.value[idx] = { ...current, completed: false, current_streak: nextStreak }
+      const nextCompleted = Math.max(0, summary.value.completed - 1)
+      const isPast = targetDate < today.value
+      summary.value = {
+        ...summary.value,
+        completed: nextCompleted,
+        pending: isPast ? summary.value.pending : summary.value.pending + 1,
+        missed: isPast ? summary.value.missed + 1 : summary.value.missed,
+        completion_rate: summary.value.scheduled > 0 ? Math.round((nextCompleted / summary.value.scheduled) * 100) : 0
+      }
+    } else {
+      const optimisticStreak = Math.max(1, Number(current.current_streak || 0) + 1)
+      items.value[idx] = {
+        ...current,
+        completed: true,
+        is_missed: false,
+        current_streak: optimisticStreak,
+        longest_streak: Math.max(Number(current.longest_streak || 0), optimisticStreak)
+      }
+      const nextCompleted = Math.min(summary.value.scheduled || summary.value.completed + 1, summary.value.completed + 1)
+      summary.value = {
+        ...summary.value,
+        completed: nextCompleted,
+        pending: current.is_missed ? summary.value.pending : Math.max(0, summary.value.pending - 1),
+        missed: current.is_missed ? Math.max(0, summary.value.missed - 1) : summary.value.missed,
+        completion_rate: summary.value.scheduled > 0 ? Math.round((nextCompleted / summary.value.scheduled) * 100) : 100
+      }
+
+      // Immediately trigger the streak celebration animation without waiting on backend
+      celebrateStreak.value = optimisticStreak
+      celebrateName.value = activityName
+      celebrate.value = true
+      celebrateTrigger.value += 1
+    }
+  } else if (!wasCompleted) {
+    celebrateStreak.value = Math.max(1, Number(a.current_streak || 0) + 1)
+    celebrateName.value = activityName
+    celebrate.value = true
+    celebrateTrigger.value += 1
+  }
+
   try {
-    const wasCompleted = !!a.completed
-    const levelBefore = player.value?.level ?? 1
-    const activityName = a.name || 'Activity'
-
-    if (wasCompleted) await undo(a.id, selected.value)
-    else await complete(a.id, selected.value)
-
-    await refresh()
+    const res = wasCompleted
+      ? await undo(a.id, targetDate)
+      : await complete(a.id, targetDate)
 
     if (wasCompleted) {
+      await refresh()
       showNotification('info', `Completion removed: ${activityName}`)
       return
     }
 
-    const updated = items.value.find((item) => item.id === a.id)
-    const streak = Number(updated?.current_streak || 0)
-    celebrateStreak.value = streak
-    celebrateName.value = activityName
-    celebrate.value = false
-    await nextTick()
-    celebrate.value = true
+    const result = res as { current_streak?: number; longest_streak?: number } | null
+    if (result && typeof result.current_streak === 'number') {
+      celebrateStreak.value = result.current_streak
+    }
 
-    if ((MILESTONES as readonly number[]).includes(streak)) milestoneStreak.value = streak
+    await refresh()
+
+    const updated = items.value.find((item) => item.id === a.id)
+    const confirmedStreak = Number(updated?.current_streak ?? result?.current_streak ?? 0)
+    if ((MILESTONES as readonly number[]).includes(confirmedStreak)) {
+      milestoneStreak.value = confirmedStreak
+    }
 
     if (player.value && player.value.level > levelBefore) {
       showNotification('success', `Level up — Level ${player.value.level} · ${player.value.rank}`)
@@ -420,7 +481,13 @@ async function onToggle(a: { id: string; name?: string; completed?: boolean } & 
       showNotification('success', `Completed: ${activityName}`)
     }
   } catch (e: unknown) {
+    // Roll back optimistic state and dismiss animation if save failed
+    if (idx >= 0 && prevItem) items.value[idx] = prevItem
+    summary.value = prevSummary
+    celebrate.value = false
     showNotification('error', normErr(e))
+  } finally {
+    togglingIds.delete(a.id)
   }
 }
 

@@ -1,7 +1,8 @@
 import { getUserIdFromEvent, requireSupabaseAdmin, apiError } from '../../utils/supabase'
+import { groupByActivityId, isScheduledWithVersions } from '../../utils/activityQueries'
 import { isValidDateString, todayInTimezone } from '../../../utils/dates'
-import { isScheduledOn } from '../../../utils/scheduling'
 import { calculateStreaks } from '../../../utils/streak'
+import type { Activity, ScheduleVersion } from '../../../utils/types'
 
 export default defineEventHandler(async (event) => {
   const admin = requireSupabaseAdmin()
@@ -13,24 +14,46 @@ export default defineEventHandler(async (event) => {
   if (!isValidDateString(date)) date = todayInTimezone('UTC')
   const today = todayInTimezone(tz)
 
-  const { data: activities, error } = await admin.from('activities').select('*').eq('user_id', userId!).is('deleted_at', null).is('archived_at', null)
+  const { data: activitiesData, error } = await admin
+    .from('activities')
+    .select('*')
+    .eq('user_id', userId!)
+    .is('deleted_at', null)
+    .is('archived_at', null)
   if (error) apiError('DB_ERROR', error.message, 500)
+
+  const activities = (activitiesData || []) as Activity[]
+  const ids = activities.map((a) => a.id)
+
+  let completionRows: Array<{ activity_id: string; completion_date: string }> = []
+  let versionRows: ScheduleVersion[] = []
+  if (ids.length > 0) {
+    const [completionsRes, versionsRes] = await Promise.all([
+      admin.from('activity_completions').select('activity_id, completion_date').in('activity_id', ids),
+      admin
+        .from('activity_schedule_versions')
+        .select('*')
+        .in('activity_id', ids)
+        .order('valid_from')
+    ])
+    completionRows = (completionsRes.data || []) as Array<{ activity_id: string; completion_date: string }>
+    versionRows = (versionsRes.data || []) as ScheduleVersion[]
+  }
+
+  const completionsByActivity = groupByActivityId(completionRows)
+  const versionsByActivity = groupByActivityId(versionRows)
 
   const items: Array<Record<string, unknown>> = []
   let completed = 0
   let missed = 0
-  for (const a of activities || []) {
-    const { data: completions } = await admin.from('activity_completions').select('completion_date').eq('activity_id', a.id)
-    const dates = (completions || []).map((c: { completion_date: string }) => c.completion_date)
-    const { data: versions } = await admin.from('activity_schedule_versions').select('*').eq('activity_id', a.id).order('valid_from')
-    const scheduled = isScheduledOn(a, date, null) || (versions && versions.length > 0 ? isScheduledWithVersions(a, date, versions) : false)
-    // Determine eligibility using applicable version:
-    const eligible = versions && versions.length > 0 ? isScheduledWithVersions(a, date, versions) : isScheduledOn(a, date, null)
+  for (const a of activities) {
+    const dates = (completionsByActivity.get(a.id) || []).map((c) => c.completion_date)
+    const versions = versionsByActivity.get(a.id) || []
+    const eligible = isScheduledWithVersions(a, date, versions)
     if (!eligible && !dates.includes(date)) continue
-    // Eligibility above already handles versions; keep `scheduled` consistent:
-    void scheduled
+
     const done = dates.includes(date)
-    const stats = calculateStreaks({ activity: a, completionDates: dates, today, versions: versions || [] })
+    const stats = calculateStreaks({ activity: a, completionDates: dates, today, versions })
     const isMissed = eligible && !done && date < today
     const isPending = eligible && !done && date >= today
     if (done) completed += 1
@@ -60,17 +83,3 @@ export default defineEventHandler(async (event) => {
     activities: items
   }
 })
-
-function isScheduledWithVersions(
-  a: { schedule_type: 'daily' | 'selected_days' | 'once'; start_date: string; end_date: string | null; scheduled_days?: number[] | null },
-  date: string,
-  versions: Array<{ schedule_type: 'daily' | 'selected_days' | 'once'; scheduled_days: number[] | null; valid_from: string; valid_to: string | null }>
-): boolean {
-  let override: { schedule_type: typeof a.schedule_type; scheduled_days: number[] | null } | null = null
-  const sorted = [...versions].sort((x, y) => (x.valid_from < y.valid_from ? -1 : 1))
-  for (const v of sorted) {
-    if (v.valid_from <= date && (!v.valid_to || date <= v.valid_to)) return isScheduledOn(a, date, { schedule_type: v.schedule_type, scheduled_days: v.scheduled_days })
-    if (v.valid_from <= date) override = { schedule_type: v.schedule_type, scheduled_days: v.scheduled_days }
-  }
-  return isScheduledOn(a, date, override)
-}

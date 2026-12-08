@@ -18,8 +18,7 @@
         :aria-label="activity.completed ? `Undo ${activity.name}` : `Complete ${activity.name}`"
         @click="onToggle"
       >
-        <span v-if="busy" class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
-        <svg v-else width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path d="M2.5 7.2L5.5 10.2L11.5 3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
@@ -137,13 +136,11 @@ const visual = computed(() =>
   getActivityVisual(props.activity.name, props.activity.category, props.activity.icon, props.activity.color)
 )
 
-async function onToggle() {
+function onToggle() {
+  if (busy.value) return
   busy.value = true
   err.value = ''
-  try {
-    emit('toggle', props.activity)
-  } finally {
-    setTimeout(() => (busy.value = false), 450)
-  }
+  emit('toggle', props.activity)
+  setTimeout(() => (busy.value = false), 180)
 }
 </script>

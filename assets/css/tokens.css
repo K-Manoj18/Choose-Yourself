@@ -335,12 +335,20 @@ button:disabled {
   border-color: var(--cyber-line);
 }
 
-/* Bold Black + Charcoal + Signal Orange Command Card */
+/* Theme-adaptive Studio Command Card */
 .hero-studio-card {
   position: relative;
   overflow: hidden;
   border-radius: 20px;
-  border: 1px solid #363636;
+  border: 1px solid var(--cyber-line);
+  background: linear-gradient(140deg, var(--cyber-panel) 0%, var(--cyber-bg-2) 65%, var(--cyber-panel) 100%);
+  color: var(--cyber-ink);
+  box-shadow: var(--cyber-shadow);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark .hero-studio-card {
+  border-color: #363636;
   background: linear-gradient(140deg, #171717 0%, #262626 65%, #171717 100%);
   color: #ffffff;
   box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.65);
@@ -348,8 +356,14 @@ button:disabled {
 
 .hero-studio-subcard {
   border-radius: 14px;
+  background: var(--cyber-panel-2);
+  border: 1px solid var(--cyber-line);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+html.dark .hero-studio-subcard {
   background: #171717;
-  border: 1px solid #363636;
+  border-color: #363636;
 }
 
 .cyber-panel--interactive {
@@ -813,6 +827,40 @@ html.dark .state-streak {
 }
 
 /* ---------- Header & navigation ---------- */
+.cyber-sidebar {
+  position: fixed;
+  inset-block: 0;
+  left: 0;
+  z-index: 45;
+  border-right: 1px solid var(--cyber-line);
+  background: var(--cyber-panel);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cyber-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border-radius: 10px;
+  color: var(--cyber-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cyber-sidebar-link:hover {
+  color: var(--cyber-ink);
+  background: var(--cyber-panel-2);
+}
+
+.cyber-sidebar-link--active {
+  color: #ff6b35;
+  background: rgba(255, 107, 53, 0.12);
+  font-weight: 600;
+}
+
 .cyber-header {
   position: sticky;
   top: 0;
@@ -1123,12 +1171,19 @@ html.dark .state-streak {
   width: 3.4rem;
   height: 3.4rem;
   flex: 0 0 auto;
-  border: 1px solid #3d3d3d;
+  border: 1px solid var(--cyber-line);
   border-radius: 14px;
-  background: #262626;
+  background: var(--cyber-panel-2);
   font-family: var(--cyber-font-display);
   font-size: 1.15rem;
   font-weight: 700;
+  color: var(--cyber-ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark .player-avatar {
+  border-color: #3d3d3d;
+  background: #262626;
   color: #ffffff;
 }
 
@@ -1141,13 +1196,17 @@ html.dark .state-streak {
   min-width: 1.4rem;
   height: 1.4rem;
   padding: 0 0.28rem;
-  border: 2px solid #171717;
+  border: 2px solid var(--cyber-panel);
   border-radius: 999px;
   background: #ff6b35;
   color: #ffffff;
   font-family: var(--cyber-font-mono);
   font-size: 0.65rem;
   font-weight: 700;
+}
+
+html.dark .player-avatar__level {
+  border-color: #171717;
 }
 
 /* ---------- Stat tiles ---------- */

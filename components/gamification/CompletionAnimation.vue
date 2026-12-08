@@ -51,25 +51,32 @@ import { XP_PER_COMPLETION } from '~/utils/progression'
 const props = withDefaults(
   defineProps<{
     show: boolean
+    trigger?: number
     streak?: number
     activityName?: string
     xp?: number
   }>(),
-  { streak: 0, activityName: '', xp: XP_PER_COMPLETION }
+  { trigger: 0, streak: 0, activityName: '', xp: XP_PER_COMPLETION }
 )
 
 const visible = ref(false)
 let t: ReturnType<typeof setTimeout> | null = null
 
 watch(
-  () => props.show,
-  (v, prev) => {
-    if (v && !prev) {
+  () => [props.show, props.trigger] as const,
+  ([show], prev) => {
+    if (!show) {
+      visible.value = false
+      if (t) clearTimeout(t)
+      return
+    }
+    if (show && (!prev?.[0] || props.trigger !== prev?.[1])) {
       visible.value = true
       if (t) clearTimeout(t)
       t = setTimeout(() => (visible.value = false), 1400)
     }
-  }
+  },
+  { immediate: true }
 )
 
 onUnmounted(() => {
