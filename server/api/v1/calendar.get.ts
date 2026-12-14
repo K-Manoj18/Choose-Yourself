@@ -41,6 +41,8 @@ export default defineEventHandler(async (event) => {
         .gte('completion_date', from!)
         .lte('completion_date', to!)
     ])
+    if (versionsRes.error) apiError('DB_ERROR', versionsRes.error.message, 500)
+    if (completionsRes.error) apiError('DB_ERROR', completionsRes.error.message, 500)
     versionRows = (versionsRes.data || []) as VersionLike[]
     completionRows = (completionsRes.data || []) as Array<{ activity_id: string; completion_date: string }>
   }

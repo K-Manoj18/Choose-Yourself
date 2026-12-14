@@ -36,6 +36,8 @@ export default defineEventHandler(async (event) => {
         .in('activity_id', ids)
         .order('valid_from')
     ])
+    if (completionsRes.error) apiError('DB_ERROR', completionsRes.error.message, 500)
+    if (versionsRes.error) apiError('DB_ERROR', versionsRes.error.message, 500)
     completionRows = (completionsRes.data || []) as Array<{ activity_id: string; completion_date: string }>
     versionRows = (versionsRes.data || []) as ScheduleVersion[]
   }

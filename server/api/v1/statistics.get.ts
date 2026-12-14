@@ -45,6 +45,8 @@ export default defineEventHandler(async (event) => {
         .select('*')
         .in('activity_id', ids)
     ])
+    if (completionsRes.error) apiError('DB_ERROR', completionsRes.error.message, 500)
+    if (versionsRes.error) apiError('DB_ERROR', versionsRes.error.message, 500)
     completionRows = (completionsRes.data || []) as CompletionSummaryRow[]
     versionRows = (versionsRes.data || []) as ScheduleVersion[]
   }
