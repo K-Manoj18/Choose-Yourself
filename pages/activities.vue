@@ -66,7 +66,7 @@
                 class="inline-flex shrink-0 items-center rounded-md border px-2 py-0.5"
                 :class="
                   streakFor(a.id) > 0
-                    ? 'border-cyber-primary/35 bg-cyber-primary/15'
+                    ? 'border-[#EAB308]/45 bg-[#1F150C] dark:border-[#FACC15]/40 dark:bg-[#FACC15]/15'
                     : 'border-cyber-line bg-cyber-panel-2'
                 "
                 :title="`${streakFor(a.id)} day streak`"

@@ -24,7 +24,7 @@
         <span class="h-1.5 w-1.5 rounded-full bg-cyber-primary" aria-hidden="true" />
         {{ player.rank }}
       </span>
-      <span class="inline-flex items-center gap-1.5 rounded-lg border border-cyber-primary/35 bg-cyber-primary/15 px-2.5 py-1 font-mono-ui text-xs font-medium text-cyber-primary">
+      <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#EAB308]/45 bg-[#1F150C] px-2.5 py-1 font-mono-ui text-xs font-medium text-[#FACC15] dark:border-[#FACC15]/40 dark:bg-[#FACC15]/15">
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 22c4.4 0 8-3.4 8-7.6 0-2.4-1.2-4.4-3.2-6.1-2.3-1.9-4-4.4-4.4-7.3-.2-1.1-1.6-1.5-2.3-.6-2.3 2.7-2.9 5.2-1.6 7.9-1.5-.3-2.5-1.2-3.1-2.6-.5-1.1-2-1.2-2.6-.1A9.4 9.4 0 0 0 4 14.4C4 18.6 7.6 22 12 22Z" />
         </svg>
@@ -49,7 +49,7 @@
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-[var(--cyber-track-bg)]">
             <div
-              class="h-full rounded-full bg-gradient-to-r from-[#FF6B35] to-[#FF8A5B] transition-all duration-700"
+              class="h-full rounded-full bg-gradient-to-r from-cyber-primary to-cyber-cyan transition-all duration-700"
               :style="{ width: `${Math.min(100, Math.max(4, player.progressPercent))}%` }"
             />
           </div>

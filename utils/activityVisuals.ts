@@ -45,28 +45,28 @@ export interface ActivityVisual {
 
 const PALETTES: Record<'orange' | 'charcoal' | 'warm', Omit<ActivityVisual, 'icon'>> = {
   orange: {
-    color: '#FF6B35',
-    pastelBg: '#FFFFFF',
-    pastelBgDark: '#262626',
-    pastelBorderDark: '#363636',
-    badgeBg: 'rgba(255, 107, 53, 0.14)',
-    labelColor: '#FF6B35'
+    color: '#D4B07A',
+    pastelBg: '#F2EEE4',
+    pastelBgDark: '#2C1E11',
+    pastelBorderDark: '#4E371B',
+    badgeBg: 'rgba(212, 176, 122, 0.18)',
+    labelColor: '#B8894A'
   },
   charcoal: {
-    color: '#171717',
-    pastelBg: '#FFFFFF',
-    pastelBgDark: '#262626',
-    pastelBorderDark: '#363636',
-    badgeBg: 'rgba(163, 163, 163, 0.16)',
-    labelColor: '#FF8A5B'
+    color: '#412D15',
+    pastelBg: '#F2EEE4',
+    pastelBgDark: '#2C1E11',
+    pastelBorderDark: '#4E371B',
+    badgeBg: 'rgba(65, 45, 21, 0.22)',
+    labelColor: '#D4B07A'
   },
   warm: {
-    color: '#E85A24',
-    pastelBg: '#FFFFFF',
-    pastelBgDark: '#262626',
-    pastelBorderDark: '#363636',
-    badgeBg: 'rgba(255, 138, 91, 0.16)',
-    labelColor: '#E85A24'
+    color: '#8C6234',
+    pastelBg: '#F2EEE4',
+    pastelBgDark: '#2C1E11',
+    pastelBorderDark: '#4E371B',
+    badgeBg: 'rgba(140, 98, 52, 0.2)',
+    labelColor: '#C8A068'
   }
 }
 

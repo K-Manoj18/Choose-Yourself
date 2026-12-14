@@ -1,7 +1,7 @@
 <template>
   <span class="inline-flex items-center gap-2.5">
     <span
-      class="grid h-8 w-8 shrink-0 place-items-center rounded-[9px] bg-cyber-primary text-white shadow-sm"
+      class="grid h-8 w-8 shrink-0 place-items-center rounded-[9px] bg-cyber-primary text-cyber-on-primary shadow-sm"
       aria-hidden="true"
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none">

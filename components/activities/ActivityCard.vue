@@ -36,8 +36,8 @@
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2">
           <h3
-            class="truncate font-display text-sm font-bold text-cyber-ink sm:text-base"
-            :class="{ 'line-through opacity-55': activity.completed }"
+            class="truncate font-display text-sm font-bold sm:text-base"
+            :class="activity.completed ? 'line-through decoration-[#FACC15] decoration-2 text-cyber-muted' : 'text-cyber-ink'"
           >
             {{ activity.name }}
           </h3>
@@ -56,7 +56,7 @@
           class="inline-flex items-center rounded-md border px-2 py-0.5 transition-colors"
           :class="
             streakCount > 0
-              ? 'border-cyber-primary/35 bg-cyber-primary/15'
+              ? 'border-[#EAB308]/45 bg-[#1F150C] dark:border-[#FACC15]/40 dark:bg-[#FACC15]/15'
               : 'border-cyber-line bg-cyber-panel-2'
           "
           :title="`${streakCount} day streak`"

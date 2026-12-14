@@ -15,7 +15,7 @@ useHead({
   meta: [
     {
       name: 'theme-color',
-      content: () => (isDark.value ? '#171717' : '#F5F5F5')
+      content: () => (isDark.value ? '#1F150C' : '#E2DBC9')
     }
   ]
 })

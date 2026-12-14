@@ -41,9 +41,9 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Choose Yourself is a dark cyber-blue personal progression system. Track exercise, reading, movies, games, study, hobbies — anything you choose.'
+            'Choose Yourself is a personal progression system. Track exercise, reading, movies, games, study, hobbies — anything you choose.'
         },
-        { name: 'theme-color', content: '#171717' },
+        { name: 'theme-color', content: '#1F150C' },
         { name: 'color-scheme', content: 'dark light' }
       ],
       script: [

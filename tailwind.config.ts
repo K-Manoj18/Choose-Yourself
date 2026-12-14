@@ -23,6 +23,7 @@ export default {
           line: 'rgb(var(--cy-line-rgb) / <alpha-value>)',
           'line-strong': 'rgb(var(--cy-line-strong-rgb) / <alpha-value>)',
           primary: 'rgb(var(--cy-primary-rgb) / <alpha-value>)',
+          'on-primary': 'rgb(var(--cy-on-primary-rgb) / <alpha-value>)',
           cyan: 'rgb(var(--cy-cyan-rgb) / <alpha-value>)',
           ice: 'rgb(var(--cy-ice-rgb) / <alpha-value>)',
           ink: 'rgb(var(--cy-ink-rgb) / <alpha-value>)',
@@ -50,7 +51,7 @@ export default {
         'cyber-grid':
           'linear-gradient(var(--app-bg-grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--app-bg-grid-color) 1px, transparent 1px)',
         'cyber-sheen':
-          'linear-gradient(135deg, rgba(0, 207, 255, 0.12), rgba(8, 123, 255, 0.06) 45%, transparent 80%)'
+          'linear-gradient(135deg, rgba(226, 219, 201, 0.14), rgba(65, 45, 21, 0.08) 45%, transparent 80%)'
       },
       backgroundSize: {
         grid: '64px 64px'

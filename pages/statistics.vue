@@ -54,7 +54,7 @@
                 <div class="mt-1 flex flex-wrap items-center gap-1.5">
                   <span
                     class="inline-flex items-center rounded-full border px-2 py-0.5"
-                    :class="a.current_streak > 0 ? 'border-cyber-primary/35 bg-cyber-primary/15' : 'border-cyber-line bg-cyber-panel'"
+                    :class="a.current_streak > 0 ? 'border-[#EAB308]/45 bg-[#1F150C] dark:border-[#FACC15]/40 dark:bg-[#FACC15]/15' : 'border-cyber-line bg-cyber-panel'"
                   >
                     <StreakFlame :current="a.current_streak" :longest="a.longest_streak" compact />
                   </span>

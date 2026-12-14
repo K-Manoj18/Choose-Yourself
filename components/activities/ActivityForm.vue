@@ -40,7 +40,7 @@
           class="rounded-xl border px-3 py-2.5 text-center text-xs font-semibold transition-all sm:text-sm"
           :class="
             form.schedule_type === opt.value
-              ? 'border-cyber-primary bg-cyber-primary text-white shadow-sm'
+              ? 'border-cyber-primary bg-cyber-primary text-cyber-on-primary shadow-sm'
               : 'border-cyber-line bg-cyber-panel-2 text-cyber-muted hover:border-cyber-line-strong hover:text-cyber-ink'
           "
           @click="form.schedule_type = opt.value"
@@ -66,7 +66,7 @@
           class="cursor-pointer rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all"
           :class="
             form.scheduled_days.includes(d.v)
-              ? 'border-cyber-primary bg-cyber-primary text-white shadow-sm'
+              ? 'border-cyber-primary bg-cyber-primary text-cyber-on-primary shadow-sm'
               : 'border-cyber-line bg-cyber-panel-2 text-cyber-muted hover:border-cyber-line-strong hover:text-cyber-ink'
           "
         >

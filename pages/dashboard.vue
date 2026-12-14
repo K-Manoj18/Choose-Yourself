@@ -116,12 +116,12 @@
             </button>
             <button
               type="submit"
-              class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-cyber-primary text-white shadow-sm transition-colors hover:bg-cyber-primary-deep active:scale-95 disabled:opacity-60"
+              class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-cyber-primary text-cyber-on-primary shadow-sm transition-colors hover:bg-cyber-primary-deep active:scale-95 disabled:opacity-60"
               :disabled="quickBusy"
               aria-label="Add activity"
               :title="quickTitle.trim() ? 'Add daily activity' : 'Open full activity form'"
             >
-              <span v-if="quickBusy" class="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+              <span v-if="quickBusy" class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
               <svg v-else width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" />
               </svg>

@@ -14,7 +14,7 @@
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <NuxtLink
             to="/signup"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF6B35] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#FF6B35]/25 transition-colors hover:bg-[#E85A24]"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-cyber-primary px-6 py-3 text-sm font-semibold text-cyber-on-primary shadow-sm transition-opacity hover:opacity-90"
           >
             <span>Get Started Free</span>
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -54,7 +54,9 @@
 
           <div class="mt-2.5 flex items-center gap-4 text-xs">
             <span class="text-cyber-muted"><strong class="font-mono-ui text-cyber-ink">{{ completedCount + 11 }}</strong> Completed</span>
-            <span class="text-cyber-muted"><strong class="font-mono-ui text-cyber-primary">12d</strong> Streak</span>
+            <span class="inline-flex items-center gap-1 rounded-md bg-[#1F150C] px-2 py-0.5 font-mono-ui text-[0.7rem] font-semibold text-[#FACC15] dark:bg-[#FACC15]/15">
+              12d Streak
+            </span>
           </div>
 
           <!-- Vertical Pill Bar Chart -->
@@ -62,7 +64,7 @@
             <div v-for="bar in weeklyBars" :key="bar.day" class="relative flex flex-1 flex-col items-center gap-1.5">
               <span
                 v-if="bar.highlight"
-                class="absolute -top-6 rounded-md bg-cyber-primary px-1.5 py-0.5 font-mono-ui text-[0.62rem] font-bold text-white shadow"
+                class="absolute -top-6 rounded-md bg-cyber-primary px-1.5 py-0.5 font-mono-ui text-[0.62rem] font-bold text-cyber-on-primary shadow"
               >
                 {{ previewPct }}%
               </span>
@@ -114,7 +116,7 @@
             >
               <span
                 class="grid h-5 w-5 shrink-0 place-items-center rounded border transition-colors"
-                :class="p.done ? 'border-cyber-primary bg-cyber-primary text-white' : 'border-cyber-line bg-cyber-panel text-transparent'"
+                :class="p.done ? 'border-cyber-primary bg-cyber-primary text-cyber-on-primary' : 'border-cyber-line bg-cyber-panel text-transparent'"
                 aria-hidden="true"
               >
                 <svg class="h-3 w-3" viewBox="0 0 14 14" fill="none">
@@ -130,11 +132,16 @@
               </span>
 
               <div class="min-w-0 flex-1">
-                <p class="truncate text-xs font-semibold text-cyber-ink" :class="{ 'line-through opacity-55': p.done }">{{ p.name }}</p>
+                <p
+                  class="truncate text-xs font-semibold"
+                  :class="p.done ? 'line-through decoration-[#FACC15] decoration-2 text-cyber-muted' : 'text-cyber-ink'"
+                >
+                  {{ p.name }}
+                </p>
                 <p class="truncate text-[0.66rem] text-cyber-muted">{{ p.label }}</p>
               </div>
 
-              <span class="shrink-0 font-mono-ui text-[0.68rem] font-semibold text-cyber-primary">
+              <span class="shrink-0 rounded bg-[#1F150C] px-1.5 py-0.5 font-mono-ui text-[0.68rem] font-semibold text-[#FACC15] dark:bg-[#FACC15]/15">
                 {{ p.done ? p.streak + 1 : p.streak }}d
               </span>
             </button>
@@ -279,7 +286,7 @@ const weeklyBars = [
 const timeline = [
   { label: 'Morning Run · 14d', width: '64%', offset: '4%', pillClass: 'bg-cyber-ink text-cyber-bg' },
   { label: 'Coding Practice · 9d', width: '58%', offset: '18%', pillClass: 'border border-cyber-line bg-cyber-panel text-cyber-ink' },
-  { label: 'Gaming · 5d', width: '52%', offset: '34%', pillClass: 'bg-cyber-primary text-white' },
+  { label: 'Gaming · 5d', width: '52%', offset: '34%', pillClass: 'bg-cyber-primary text-cyber-on-primary' },
   { label: 'Read 10 Pages · 7d', width: '62%', offset: '10%', pillClass: 'bg-cyber-ink/90 text-cyber-bg' }
 ]
 
