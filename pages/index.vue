@@ -14,7 +14,7 @@
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <NuxtLink
             to="/signup"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-cyber-primary px-6 py-3 text-sm font-semibold text-cyber-on-primary shadow-sm transition-opacity hover:opacity-90"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#5A3F1F] bg-[#412D15] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#543A1C] hover:text-white"
           >
             <span>Get Started Free</span>
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -24,7 +24,7 @@
 
           <NuxtLink
             to="/dashboard"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-cyber-ink px-6 py-3 text-sm font-semibold text-cyber-bg shadow-sm transition-opacity hover:opacity-90"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-cyber-ink px-6 py-3 text-sm font-semibold text-cyber-bg shadow-sm transition-opacity hover:opacity-90 hover:text-cyber-bg"
           >
             <span>Open Dashboard</span>
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

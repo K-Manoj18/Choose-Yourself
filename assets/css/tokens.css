@@ -170,13 +170,13 @@ body {
   color: var(--cyber-ink);
 }
 
-a {
+:where(a) {
   color: var(--cyber-primary);
   text-decoration: none;
   transition: color 0.18s ease;
 }
 
-a:hover {
+:where(a:hover) {
   color: var(--cyber-ink);
 }
 
